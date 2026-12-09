@@ -525,7 +525,7 @@ static void cmdCtrlJointRad(const JsonDocument& c){
 }
 
 static void cmdStandUp(const JsonDocument& c){
-  bodyCtrl.stand();
+  bodyCtrl.standUp();
 }
 
 static void cmdBasicMove(const JsonDocument& c){
@@ -599,6 +599,25 @@ static void cmdGaitEngine(const JsonDocument& c){
   if (!c["distance"].isNull()) p.distanceMm = (float)(double)c["distance"];
   bodyCtrl.configureEngine(p);
 }
+
+static void cmdCtrlAllJointAngles(const JsonDocument& c){
+  // angles contain what angles all of the joints should move to
+  if (!c["angles"].size() == 12) {
+    jsonFeedback.clear();
+    jsonFeedback["T"] = - CMD_CTRL_ALL_JOINT_ANGLE;
+    jsonFeedback["error"] = "array must be of size 12";
+    serializeJson(jsonFeedback, outputString);
+    Serial.println(outputString);
+    return;
+  }
+  static double angleWs[12];
+  for (int i = 0; i < 12; i++) {
+    angleWs[i] =  c["angles"][i];
+  }
+  bodyCtrl.updateGoalAngle(angleWs);
+  bodyCtrl.allJointAngle(angleWs);
+}
+
 
 static void cmdSetColor(const JsonDocument& c){
   led.setColor(c["set"][0], c["set"][1], c["set"][2], c["set"][3]);
@@ -813,8 +832,9 @@ static const CmdEntry CMD_TABLE[] = {
   {CMD_SET_INTERPOLATION_PARAMS, cmdSetInterpolationParams},
   {CMD_SET_GAIT_PARAMS,          cmdSetGaitParams},
   {CMD_GAIT_ENGINE,              cmdGaitEngine},
-  {CMD_CAM_STATUS,                cmdCamStatus},
-  {CMD_CAM_RES,                   cmdCamRes},
+  {CMD_CTRL_ALL_JOINT_ANGLE,     cmdCtrlAllJointAngles},
+  {CMD_CAM_STATUS,               cmdCamStatus},
+  {CMD_CAM_RES,                  cmdCamRes},
   {CMD_SET_COLOR,                cmdSetColor},
   {CMD_DISPLAY_SINGLE,           cmdDisplaySingle},
   {CMD_DISPLAY_UPDATE,           cmdDisplayUpdate},

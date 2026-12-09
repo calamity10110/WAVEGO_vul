@@ -118,6 +118,10 @@ static int timeOffset = 50;
 // {"T":117,"mode":1,"speed":0.5,"heading":0,"height":95,"stride":0,"distance":0}
 // completion event: {"T":-117,"done":true,"traveled":mm,"cycles":n}
 #define CMD_GAIT_ENGINE 117
+//// ctrl all joint angles
+// {"T":118,"angles":[45,45,0,0,45,45,45,45,0,0,45,45]}
+// angles array must be of size 12. else {"T"-118, "error":"array must be of size 12"}
+#define CMD_CTRL_ALL_JOINT_ANGLE 118
 // ------------------------------------------------------------------
 // ESP32-CAM link (external camera module).
 // The camera is powered from the robot and joins the ESP32 AP for video

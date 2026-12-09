@@ -20,3 +20,4 @@ soundfile==0.12.1
 depthai
 fastapi>=0.110
 uvicorn>=0.29
+netifaces2==0.0.22

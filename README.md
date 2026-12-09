@@ -182,7 +182,8 @@ On a clean Raspberry Pi OS (Bookworm), with the camera ribbon connected, downloa
     # on the Pi
     sha256sum -c wavego-pro-${V}-rpi5.tar.gz.sha256   # verify the download
     tar -xzf wavego-pro-${V}-rpi5.tar.gz              # -> wavego-pro-${V}-rpi5/
-    cd wavego-pro-${V}-rpi5/ugv_rpi/
+    mv wavego-pro-${V}-rpi5/ugv_rpi/ ~/wavego_pro     # moves files into home and renames for autorun
+    cd ~/wavego_pro/ugv_rpi/
     sudo chmod +x setup.sh autorun.sh
     sudo ./setup.sh        # venv + requirements + services (takes a while)
     ./autorun.sh           # enable boot autorun

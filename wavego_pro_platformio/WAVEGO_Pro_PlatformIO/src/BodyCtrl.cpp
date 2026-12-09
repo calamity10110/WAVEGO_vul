@@ -220,6 +220,7 @@ void BodyCtrl::jointAngle(int joint, double angleW) {
     if (!servoAngleOk(angleW)) {
         return;
     }
+    GoalAngle[joint] = angleW;
     int angle = round(map(angleW, 0, 300, 0, 1024));
     GoalPWM[joint] = angle * ServoDirection[joint] + ServoMiddlePWM[joint];
     sc.RegWritePos(jointID[joint], GoalPWM[joint], 0, 0);
@@ -238,6 +239,17 @@ void BodyCtrl::allJointAngle(double angleWs[]) {
     }
     sc.SyncWritePos(jointID, 12, GoalPWM, 0, speedArray);
 }
+
+void BodyCtrl::allJointAngle() {
+  allJointAngle(GoalAngle);
+}
+
+void BodyCtrl::updateGoalAngle(double angleWs[]){
+  for (int i = 0; i <12; i ++){
+    GoalAngle[i] = angleWs[i];
+  }
+}
+
 
 double BodyCtrl::mapDouble(double x, double in_min, double in_max, double out_min, double out_max) {
     return (x - in_min) * (out_max - out_min) / (in_max - in_min) + out_min;
@@ -265,6 +277,12 @@ void BodyCtrl::moveTrigger(){
 }
 
 void BodyCtrl::stand() {
+
+    static double angleWs[12] = {45,45,0,0,45,45,45,45,0,0,45,45};
+    updateGoalAngle(angleWs);
+
+    allJointAngle(GoalAngle);
+    /*
     BodyCtrl::jointAngle(0, 45);
     BodyCtrl::jointAngle(1, 45);
     BodyCtrl::jointAngle(2, 0);
@@ -282,6 +300,7 @@ void BodyCtrl::stand() {
     BodyCtrl::jointAngle(11, 45);
 
     BodyCtrl::moveTrigger();
+    */
 }
 
 // Simple Linkage IK:
@@ -536,6 +555,10 @@ void BodyCtrl::singleLegCtrl(uint8_t LegNum, double xPos, double yPos, double zP
     GoalAngle[NumW] = linkageBuffer[wiggleAlpha];
     GoalAngle[NumF] = (90 - linkageBuffer[betaOut]);
     GoalAngle[NumB] = linkageBuffer[alphaOut];
+}
+
+void BodyCtrl::standUp(){
+  standUp(WALK_HEIGHT);
 }
 
 void BodyCtrl::standUp(double cmdInput){

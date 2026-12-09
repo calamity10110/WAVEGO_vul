@@ -394,6 +394,19 @@
     }
    },
    {
+    "T": 118,
+    "cmd": "CMD_CTRL_ALL_JOINT_ANGLE",
+    "description": "Move all joints to set angles",
+    "payload": {
+     "angles": "double[12], Angles of all 12 joints"
+    },
+    "handler": "main.cpp -> BodyCtrl::allJointAngle(double [angle ...]) + moveTrigger()",
+    "example": {
+     "T": 118,
+     "angles": [45,45,0,0,45,45,45,45,0,0,45,45]
+    }
+   },
+   {
     "T": 133,
     "cmd": "CMD_PT_CTRL",
     "description": "Pan-tilt style body pose command (compat with UGV gimbal UI): maps X/Y onto body pitch/yaw posture.",
